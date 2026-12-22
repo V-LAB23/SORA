@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SORA — Agenda Surat Masuk</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20rx%3D%2220%22%20fill%3D%22%23f17b2c%22%2F%3E%3Cpath%20d%3D%22M0%2076%20100%2019V47L0%20100Z%22%20fill%3D%22%23d75165%22%2F%3E%3Cpath%20d%3D%22M0%204%2039%200%200%2035ZM100%2070V100H40Z%22%20fill%3D%22%23f9bf60%22%2F%3E%3Cpath%20d%3D%22M74%200H100V22Z%22%20fill%3D%22%236e4ca5%22%2F%3E%3Cg%20transform%3D%22translate%288%2013%29%20scale%28.56%29%22%3E%3Cpath%20d%3D%22M21%2055%2070%2014Q75%209%2080%2014L129%2055V107Q129%20118%20118%20118H32Q21%20118%2021%20107Z%22%20fill%3D%22%23592c48%22%20stroke%3D%22%23302536%22%20stroke-width%3D%2214%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpath%20d%3D%22M21%2055%2070%2014Q75%209%2080%2014L129%2055V107Q129%20118%20118%20118H32Q21%20118%2021%20107Z%22%20fill%3D%22%23592c48%22%20stroke%3D%22%23fff9ee%22%20stroke-width%3D%228%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpath%20d%3D%22M39%2052V29Q39%2023%2045%2023H105Q111%2023%20111%2029V52%22%20fill%3D%22%23ee7541%22%20stroke%3D%22%23fff9ee%22%20stroke-width%3D%227%22%2F%3E%3Cpath%20d%3D%22M20%2056%2047%2072M130%2056%20103%2072%22%20stroke%3D%22%23fff9ee%22%20stroke-width%3D%227%22%20stroke-linecap%3D%22round%22%2F%3E%3Cellipse%20cx%3D%2261%22%20cy%3D%2286%22%20rx%3D%227%22%20ry%3D%2211%22%20fill%3D%22%23fff9ee%22%2F%3E%3Cellipse%20cx%3D%2289%22%20cy%3D%2286%22%20rx%3D%227%22%20ry%3D%2211%22%20fill%3D%22%23fff9ee%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
 <style>
 :root{--ink:#212b3c;--muted:#657286;--cream:#f8f7f4;--line:#e9e8e3;--white:#fff;--orange:#ef6b38;--navy:#22293e;--purple:#594283;--mint:#dceae4}
 *{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:Inter,"Segoe UI",Arial,sans-serif;font-size:15px}button,input,select{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #fc9a60;outline-offset:2px}button:disabled{cursor:not-allowed}svg{display:block}main{max-width:1300px;margin:0 auto;padding:30px 42px 50px}header{height:86px;background:white;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 max(42px,calc((100vw - 1216px)/2));gap:20px}
@@ -139,6 +140,17 @@ td{border-top:1px solid #f1e8de}
   .detailgrid{display:block}.detailgrid:not(.show-doc) .paperwrap{display:none}.detailgrid.show-doc .fields{display:none}.fields{max-height:none;overflow:visible;padding:15px 15px 20px;min-height:0}.fields input,.fields textarea{font-size:16px;padding:10px}.fields .edit-actions{position:sticky;bottom:0;padding:12px 0;box-shadow:0 -5px 13px #fffaf1;z-index:2}.fields .edit-actions button{min-height:42px;flex:1}.paperwrap{min-height:300px;padding:12px}.local-pdf{height:58dvh}.letter b{font-size:13px}.letter small{max-width:220px}
 }
 
+
+/* Multi-select Pokja: compact inline expandable checklist, kept inside the scroll area. */
+.pokja-menu{width:100%;max-width:178px;min-width:92px;position:relative}
+.pokja-summary{display:flex;align-items:center;justify-content:space-between;gap:5px;border:1px solid transparent;border-radius:9px;padding:7px 8px;cursor:pointer;font-weight:690;font-size:11px;line-height:1.35;list-style:none;min-height:32px}
+.pokja-summary::-webkit-details-marker{display:none}.pokja-summary.assigned{background:#f0e3fc;color:#78509a;border-color:#e5d4f4}.pokja-summary.pending{background:#fff0d6;color:#a16a29;border-color:#f2d9b4}.pokja-summary:hover{filter:saturate(1.18)}
+.pokja-summary span:first-child{white-space:normal;word-break:normal}.pokja-summary .chevron{font-size:14px;flex:none;line-height:1;transition:transform .2s}.pokja-menu[open] .chevron{transform:rotate(180deg)}
+.pokja-options{margin-top:5px;padding:4px;border:1px solid #f0dfd0;background:#fffdf8;border-radius:10px;box-shadow:0 3px 8px #c17c2b14}
+.pokja-options label{display:flex;align-items:center;gap:7px;padding:7px 5px;cursor:pointer;font-size:12px;color:#5d4f64;font-weight:660;border-radius:6px;min-height:28px}.pokja-options label:hover{background:#fff0de}
+.pokja-choice{accent-color:#e87836;width:16px;height:16px;margin:0;flex:none;cursor:pointer}.pokja-options label:has(.pokja-choice:checked){background:#f5e9fc;color:#78509a}
+@media(max-width:640px){.pokja-menu{max-width:220px}.pokja-summary{min-height:38px;font-size:12px}.pokja-options label{min-height:40px}.pokja-choice{width:19px;height:19px}}
+
 </style>
 </head>
 <body>
@@ -188,9 +200,10 @@ td{border-top:1px solid #f1e8de}
 <script>
 /* SETEL SATU BARIS INI SETELAH DEPLOY APPS SCRIPT */
 const API_URL="https://script.google.com/macros/s/AKfycbzUpiQJSfhXrqZq9iQ_GaQSBL1umYfr-IHcFf6IpbFQqHd3c2U-Da2TLxCxiCTlIFTaTg/exec";
-const POKJA=['','Pertanian','Hanpan','Lutkan'];
+const POKJA=['Pertanian','Hanpan','Lutkan'];
 const MAX_BYTES=8*1024*1024;
-let rows=[],stats={},nextOffset=null,totalFiltered=0,listEpoch=0,loading=false,uploading=false,searchTimer,detailId=null,detailUrl=null,detailGeneration=0,detailDirty=false;
+let rows=[],stats={},nextOffset=null,totalFiltered=0,listEpoch=0,loading=false,uploading=false,searchTimer,detailId=null,detailUrl=null,detailGeneration=0,detailDirty=false,detailSnapshot=null,detailPollBusy=false;
+const ocrQueue=new Set(),ocrCooldown=new Map();let activeOcrId='',ocrBusy=false,ocrApiUnavailable=false;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const icon='<svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h8l5 5v15H6zM14 2v5h5M9 12h7m-7 4h7"/></svg>';
@@ -200,18 +213,48 @@ const fDate=s=>{if(!s)return '—';if(/^\d{4}-\d\d-\d\d/.test(s)){const [y,m,d]=
 function notice(msg){$('toast').textContent=msg;$('toast').classList.add('show');clearTimeout(notice.timer);notice.timer=setTimeout(()=>$('toast').classList.remove('show'),4500)}
 async function api(action,data={}){
   if(!/^https:\/\/script\.google\.com\/macros\/s\/[^/]+\/exec$/.test(API_URL))throw Error('URL Web App belum dipasang di index.html.');
-  const signal=AbortSignal.timeout?AbortSignal.timeout(action==='upload'||action==='file'?105000:35000):undefined;
+  const signal=AbortSignal.timeout?AbortSignal.timeout(action==='ocrNow'?150000:action==='upload'||action==='file'?105000:35000):undefined;
   let res;
   try{res=await fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action,...data}),signal,redirect:'follow'});}
   catch(e){throw Error('Koneksi ke backend gagal. Pastikan URL /exec benar dan deployment dapat diakses.');}
   if(!res.ok)throw Error('Server tidak dapat dihubungi (HTTP '+res.status+').');
   let j;try{j=await res.json();}catch(_){throw Error('Respons backend tidak valid. Periksa pengaturan deployment Web App.');}
-  if(!j.ok){if(j.code==='AUTH')throw Error('Backend masih versi lama. Simpan Code.gs terbaru dan deploy versi baru.');throw Error(j.message||'Terjadi gangguan server.');}
+  if(!j.ok){const e=new Error(j.code==='AUTH'?'Backend masih versi lama. Simpan Code.gs terbaru dan deploy versi baru.':j.message||'Terjadi gangguan server.');e.code=j.code;throw e;}
   return j.data;
 }
-function pokjaCell(d){return '<select class="pokja-edit '+(!d.pokja?'pending':'assigned')+'" aria-label="Disposisi Pokja untuk '+esc(d.subject||d.fileName)+'" data-id="'+esc(d.id)+'">'+POKJA.map(v=>'<option value="'+esc(v)+'"'+(d.pokja===v?' selected':'')+'>'+(v||'Belum dipilih')+'</option>').join('')+'</select>';}
+function pokjaList(v){const items=Array.isArray(v)?v:String(v||'').split(/[,;|]/);return POKJA.filter(x=>items.map(i=>String(i).trim()).includes(x));}
+function pokjaCell(d,opened=false){
+  const selected=pokjaList(d.pokja);
+  return '<details class="pokja-menu" data-id="'+esc(d.id)+'"'+(opened?' open':'')+'><summary class="pokja-summary '+(selected.length?'assigned':'pending')+'" aria-label="Atur disposisi Pokja"><span>'+esc(selected.join(' · ')||'Pilih Pokja')+'</span><span class="chevron">⌄</span></summary><div class="pokja-options">'+POKJA.map(v=>'<label><input type="checkbox" class="pokja-choice" value="'+esc(v)+'"'+(selected.includes(v)?' checked':'')+'><span>'+esc(v)+'</span></label>').join('')+'</div></details>';
+}
+function queuePending(items){
+  if(ocrApiUnavailable)return;
+  for(const d of items||[]){const stale=d.status==='PROCESSING'&&d.ocrStarted&&Date.now()-Date.parse(d.ocrStarted+'+07:00')>10*60000;if((d.status==='QUEUED'||stale)&&d.id&&d.id!==activeOcrId&&Date.now()>=(ocrCooldown.get(d.id)||0))ocrQueue.add(d.id);}
+  if(ocrQueue.size&&!ocrBusy)drainOCR();
+}
+async function drainOCR(){
+  if(ocrBusy||ocrApiUnavailable)return;
+  ocrBusy=true;
+  try{
+    while(ocrQueue.size){
+      const id=ocrQueue.values().next().value;ocrQueue.delete(id);activeOcrId=id;ocrCooldown.set(id,Date.now()+10000);
+      try{
+        const d=await api('ocrNow',{id});
+        const i=rows.findIndex(r=>r.id===id);
+        if(i>=0)rows[i]={...rows[i],...d};
+        if(!pendingEdits)render();
+        if(detailId===id)pollDetail();
+      }catch(e){
+        if(e.code==='REQUEST'){ocrApiUnavailable=true;ocrQueue.clear();notice('OCR langsung memerlukan Code.gs V1.2. Deploy versi baru.');break;}
+        // Trigger remains a fallback; an interrupted request may still finish on Apps Script.
+        console.warn('OCR request:',e.message);
+      }finally{activeOcrId='';}
+    }
+  }finally{ocrBusy=false;if(!loading&&!uploading&&!pendingEdits&&!detailId&&rows.length<=100)setTimeout(()=>refreshList({preserve:true,quiet:true}),1500);}
+}
 function render(){
-  $('records').innerHTML=rows.length?rows.map(d=>{let [label,cl]=statusMap[d.status]||['Periksa','check'];return '<tr class="record" data-id="'+esc(d.id)+'" tabindex="0" aria-label="Buka '+esc(d.subject||d.fileName)+'"><td><div class="letter"><span class="fileicon">'+icon+'</span><div style="min-width:0"><b>'+esc(d.subject||d.fileName)+'</b><small>'+esc(d.origin||'Asal surat belum terbaca')+'</small></div></div></td><td>'+esc(fDate(d.dispoDate))+'</td><td>'+pokjaCell(d)+'</td><td><span class="chip '+cl+'"><i class="dot"></i>'+label+'</span></td><td><button class="view" aria-label="Lihat detail">'+eye+'</button></td></tr>';}).join(''):'<tr><td colspan="5" class="empty">'+(loading?'Memuat surat…':'Tidak ada surat yang cocok.')+'</td></tr>';
+  const opened=new Set([...$('records').querySelectorAll('.pokja-menu[open]')].map(n=>n.dataset.id));
+  $('records').innerHTML=rows.length?rows.map(d=>{let [label,cl]=statusMap[d.status]||['Periksa','check'];return '<tr class="record" data-id="'+esc(d.id)+'" tabindex="0" aria-label="Buka '+esc(d.subject||d.fileName)+'"><td><div class="letter"><span class="fileicon">'+icon+'</span><div style="min-width:0"><b>'+esc(d.subject||d.fileName)+'</b><small>'+esc(d.origin||'Asal surat belum terbaca')+'</small></div></div></td><td>'+esc(fDate(d.dispoDate))+'</td><td>' +pokjaCell(d,opened.has(d.id))+'</td><td><span class="chip '+cl+'"><i class="dot"></i>'+label+'</span></td><td><button class="view" aria-label="Lihat detail">'+eye+'</button></td></tr>';}).join(''):'<tr><td colspan="5" class="empty">'+(loading?'Memuat surat…':'Tidak ada surat yang cocok.')+'</td></tr>';
   $('total').textContent=stats.total??'—';$('month').textContent=stats.month??'—';$('review').textContent=stats.review??'—';
   $('count').textContent=rows.length+' dari '+totalFiltered+' surat'+(stats.pending?' · '+stats.pending+' antrean OCR':'');
   $('more').hidden=nextOffset===null;$('more').disabled=loading;
@@ -225,7 +268,7 @@ async function refreshList({preserve=false,quiet=false}={}){
   try{
     const d=await api('list',{q:$('search').value,filter:$('filter').value,offset:0,limit});
     if(epoch!==listEpoch)return;
-    rows=d.rows;stats=d.stats;nextOffset=d.nextOffset;totalFiltered=d.totalFiltered;
+    rows=d.rows;stats=d.stats;nextOffset=d.nextOffset;totalFiltered=d.totalFiltered;queuePending(rows);
     $('connectionState').textContent='Terhubung';
   }catch(e){if(epoch!==listEpoch)return;$('connectionState').textContent='Koneksi gagal';if(!quiet)notice(e.message);}
   finally{if(epoch===listEpoch){loading=false;render();if(preserve)$('archiveScroll').scrollTop=oldScroll;}}
@@ -233,7 +276,7 @@ async function refreshList({preserve=false,quiet=false}={}){
 async function more(){
   if(loading||nextOffset===null)return;
   const epoch=listEpoch,offset=nextOffset;loading=true;$('more').disabled=true;$('more').textContent='Memuat…';
-  try{const d=await api('list',{q:$('search').value,filter:$('filter').value,offset,limit:30});if(epoch!==listEpoch)return;const ids=new Set(rows.map(r=>r.id));rows.push(...d.rows.filter(r=>!ids.has(r.id)));nextOffset=d.nextOffset;stats=d.stats;totalFiltered=d.totalFiltered;}
+  try{const d=await api('list',{q:$('search').value,filter:$('filter').value,offset,limit:30});if(epoch!==listEpoch)return;const ids=new Set(rows.map(r=>r.id));rows.push(...d.rows.filter(r=>!ids.has(r.id)));nextOffset=d.nextOffset;stats=d.stats;totalFiltered=d.totalFiltered;queuePending(d.rows);}
   catch(e){if(epoch===listEpoch)notice(e.message);}
   finally{if(epoch===listEpoch){loading=false;$('more').textContent='Muat berikutnya';render();}}
 }
@@ -244,17 +287,24 @@ $('filter').addEventListener('change',()=>refreshList());
 $('reset').onclick=()=>{$('search').value='';$('filter').value='';refreshList();};
 $('refresh').onclick=()=>refreshList({preserve:rows.length<=100});
 $('reviewFilter').onclick=()=>{$('filter').value='REVIEW';$('search').value='';refreshList();$('archiveScroll').scrollIntoView({behavior:'smooth',block:'nearest'});};
-setInterval(()=>{if(!loading&&!uploading&&!pendingEdits&&!detailId&&rows.length<=100&&!document.activeElement?.matches('select,input,textarea'))refreshList({preserve:true,quiet:true});},30000);
-$('records').addEventListener('click',e=>{if(e.target.closest('select'))return;const tr=e.target.closest('tr[data-id]');if(tr)openDetail(tr.dataset.id);});
+setInterval(()=>{if(!loading&&!uploading&&!pendingEdits&&!detailId&&rows.length<=100&&!$('records').querySelector('.pokja-menu[open]')&&!document.activeElement?.matches('select,input,textarea,summary'))refreshList({preserve:true,quiet:true});},30000);
+$('records').addEventListener('click',e=>{if(e.target.closest('.pokja-menu'))return;const tr=e.target.closest('tr[data-id]');if(tr)openDetail(tr.dataset.id);});
 $('records').addEventListener('keydown',e=>{if(e.target.matches('tr[data-id]')&&['Enter',' '].includes(e.key)){e.preventDefault();openDetail(e.target.dataset.id);}});
 let pendingEdits=0;
+$('records').addEventListener('toggle',e=>{const menu=e.target;if(menu.matches?.('.pokja-menu')&&menu.open){$('records').querySelectorAll('.pokja-menu[open]').forEach(x=>{if(x!==menu)x.open=false;});}},true);
 $('records').addEventListener('change',async e=>{
-  if(!e.target.matches('.pokja-edit'))return;
-  const select=e.target,id=select.dataset.id,previous=rows.find(x=>x.id===id)?.pokja||'',value=select.value;
-  select.disabled=true;pendingEdits++;listEpoch++;loading=false;
-  try{const updated=await api('updatePokja',{id,pokja:value});const i=rows.findIndex(x=>x.id===id);if(i>=0)rows[i]={...rows[i],...updated};select.classList.toggle('pending',!value);select.classList.toggle('assigned',!!value);notice('Disposisi '+(value?'ke '+value:'dikosongkan')+' tersimpan.');}
-  catch(e){select.value=previous;notice(e.message);}
-  finally{pendingEdits--;select.disabled=false;if(pendingEdits===0){$('more').textContent='Muat berikutnya';render();}}
+  if(!e.target.matches('.pokja-choice'))return;
+  const menu=e.target.closest('.pokja-menu'),id=menu.dataset.id,previous=pokjaList(rows.find(x=>x.id===id)?.pokja);
+  const choices=[...menu.querySelectorAll('.pokja-choice')],value=choices.filter(x=>x.checked).map(x=>x.value);
+  choices.forEach(x=>x.disabled=true);pendingEdits++;listEpoch++;loading=false;
+  try{
+    const updated=await api('updatePokja',{id,pokja:value}),i=rows.findIndex(x=>x.id===id);
+    if(i>=0)rows[i]={...rows[i],...updated};
+    const saved=pokjaList(updated.pokja),summary=menu.querySelector('.pokja-summary');
+    summary.firstElementChild.textContent=saved.join(' · ')||'Pilih Pokja';summary.classList.toggle('assigned',!!saved.length);summary.classList.toggle('pending',!saved.length);
+    notice('Disposisi '+(saved.length?saved.join(', '):'dikosongkan')+' tersimpan.');
+  }catch(e){choices.forEach(x=>x.checked=previous.includes(x.value));notice(e.message);}
+  finally{pendingEdits--;choices.forEach(x=>x.disabled=false);$('more').textContent='Muat berikutnya';}
 });
 function asBase64(file){return new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(String(reader.result).split(',')[1]);reader.onerror=()=>reject(Error('File tidak bisa dibaca.'));reader.readAsDataURL(file);});}
 async function addFiles(files){
@@ -265,11 +315,11 @@ async function addFiles(files){
   try{
     for(let i=0;i<valid.length;i++){
       const f=valid[i];$('uploadProgress').textContent='Mengunggah '+(i+1)+'/'+valid.length+'…';
-      try{const base64=await asBase64(f),r=await api('upload',{name:f.name,base64});r.duplicate?duplicate++:passed++;}
+      try{const base64=await asBase64(f),r=await api('upload',{name:f.name,base64});if(r.duplicate)duplicate++;else{passed++;queuePending([r.row]);}}
       catch(e){failed++;notice(f.name+': '+e.message);}
     }
     $('search').value='';$('filter').value='';await refreshList();
-    notice(passed+' tersimpan, '+duplicate+' duplikat, '+failed+' gagal. OCR berjalan otomatis dalam antrean.');
+    notice(passed+' tersimpan, '+duplicate+' duplikat, '+failed+' gagal. Pembacaan OCR dimulai otomatis.');
   }finally{uploading=false;$('pick').disabled=false;$('uploadProgress').textContent='';$('files').value='';}
 }
 $('pick').onclick=()=>$('files').click();$('files').addEventListener('change',e=>addFiles(e.target.files));
@@ -281,23 +331,45 @@ function clearDocument(){if(detailUrl){URL.revokeObjectURL(detailUrl);detailUrl=
 function toggleDetail(which){$('detailgrid').classList.toggle('show-doc',which==='doc');$('dataTab').classList.toggle('active',which==='data');$('docTab').classList.toggle('active',which==='doc');if(which==='doc'&&!detailUrl)loadDocument();}
 $('dataTab').onclick=()=>toggleDetail('data');$('docTab').onclick=()=>toggleDetail('doc');
 async function openDetail(id){
-  detailId=id;detailDirty=false;const gen=++detailGeneration;clearDocument();
+  detailId=id;detailDirty=false;detailSnapshot=null;const gen=++detailGeneration;clearDocument();
   $('detailgrid').classList.remove('show-doc');$('dataTab').classList.add('active');$('docTab').classList.remove('active');
   $('fields').innerHTML='<p>Memuat data surat…</p>';if(!$('detail').open)$('detail').showModal();
   try{
     const d=await api('detail',{id});if(gen!==detailGeneration||!$('detail').open)return;
-    renderFields(d);
+    renderFields(d);queuePending([d]);
     if(matchMedia('(min-width:641px)').matches)loadDocument();
   }catch(e){if(gen===detailGeneration)$('fields').innerHTML='<p class="detail-state">'+esc(e.message)+'</p>';}
 }
 function renderFields(d){
+  detailSnapshot=d;
   const [label]=statusMap[d.status]||['Periksa'],isRunning=['QUEUED','PROCESSING'].includes(d.status);
-  $('fields').innerHTML='<div class="detail-state"><strong>'+esc(label)+'</strong>'+(d.ocrError?'<br>'+esc(d.ocrError):'')+'<br>Pokja: '+esc(d.pokja||'Belum dipilih')+'</div><p class="meta-caption">Unggah: '+esc(fDate(d.createdAt))+' · '+esc(d.uploader)+'</p><form id="metaForm">'+Object.entries(labels).map(([key,label])=>'<label class="field-label" for="meta_'+key+'">'+esc(label)+'</label>'+(['dispo','subDispo','followUp','notes'].includes(key)?'<textarea id="meta_'+key+'" name="'+key+'" rows="2">'+esc(d[key]||'')+'</textarea>':'<input id="meta_'+key+'" name="'+key+'" value="'+esc(d[key]||'')+'">')).join('')+'<details><summary>Teks OCR mentah</summary><pre>'+esc(d.ocrText||'Belum tersedia.')+'</pre></details><div class="edit-actions"><button type="submit" class="save">Simpan koreksi</button><button type="button" id="markReviewed" '+(isRunning?'disabled':'')+'>Tandai diperiksa</button>'+(['REVIEW','ERROR'].includes(d.status)?'<button type="button" id="retryOCR">Ulangi OCR</button>':'')+'</div></form>';
+  $('fields').innerHTML='<div class="detail-state" id="detailStatus"><strong>'+esc(label)+'</strong>'+(isRunning?'<br>Data akan terisi otomatis setelah pembacaan selesai.':'')+(d.ocrError?'<br>'+esc(d.ocrError):'')+'<br>Pokja: '+esc(pokjaList(d.pokja).join(', ')||'Belum dipilih')+'</div><p class="meta-caption">Unggah: '+esc(fDate(d.createdAt))+' · '+esc(d.uploader)+'</p><form id="metaForm">'+Object.entries(labels).map(([key,label])=>'<label class="field-label" for="meta_'+key+'">'+esc(label)+'</label>'+(['dispo','subDispo','followUp','notes'].includes(key)?'<textarea id="meta_'+key+'" name="'+key+'" rows="2">'+esc(d[key]||'')+'</textarea>':'<input id="meta_'+key+'" name="'+key+'" value="'+esc(d[key]||'')+'">')).join('')+'<details><summary>Teks OCR mentah</summary><pre>'+esc(d.ocrText||'Belum tersedia.')+'</pre></details><div class="edit-actions"><button type="submit" class="save">Simpan koreksi</button><button type="button" id="markReviewed" '+(isRunning?'disabled':'')+'>Tandai diperiksa</button>'+(['REVIEW','ERROR'].includes(d.status)?'<button type="button" id="retryOCR">Ulangi OCR</button>':'')+'</div></form>';
   $('metaForm').addEventListener('input',()=>{detailDirty=true;});
   $('metaForm').addEventListener('submit',e=>{e.preventDefault();saveMeta(d,false);});
   $('markReviewed').onclick=()=>saveMeta(d,true);
   if($('retryOCR'))$('retryOCR').onclick=async()=>{if(detailDirty&&!confirm('Perubahan belum disimpan. Ulangi OCR tanpa menyimpan perubahan?'))return;try{await api('retry',{id:d.id});detailDirty=false;notice('Surat dimasukkan kembali ke antrean OCR.');$('detail').close();refreshList({preserve:rows.length<=100});}catch(e){notice(e.message);}};
 }
+async function pollDetail(){
+  if(!detailId||!detailSnapshot||detailPollBusy||!['QUEUED','PROCESSING'].includes(detailSnapshot.status))return;
+  const id=detailId,gen=detailGeneration;detailPollBusy=true;
+  try{
+    const d=await api('detail',{id});if(gen!==detailGeneration||detailId!==id||!$('detail').open)return;
+    const changed=d.status!==detailSnapshot.status||d.ocrError!==detailSnapshot.ocrError||d.subject!==detailSnapshot.subject;
+    if(changed){
+      if(!detailDirty){const top=$('fields').scrollTop;renderFields(d);$('fields').scrollTop=top;}
+      else{
+        detailSnapshot=d;
+        const label=(statusMap[d.status]||['Periksa'])[0],status=$('detailStatus');
+        if(status)status.innerHTML='<strong>'+esc(label)+'</strong><br>'+esc(['QUEUED','PROCESSING'].includes(d.status)?'Pembacaan masih berlangsung.':'Hasil OCR telah tersedia. Koreksi yang sedang kamu isi tidak ditimpa; simpan dan buka kembali.')+(d.ocrError?'<br>'+esc(d.ocrError):'')+'<br>Pokja: '+esc(pokjaList(d.pokja).join(', ')||'Belum dipilih');
+        if($('markReviewed'))$('markReviewed').disabled=['QUEUED','PROCESSING'].includes(d.status);
+      }
+      const i=rows.findIndex(r=>r.id===id);if(i>=0)rows[i]={...rows[i],...d};
+    }
+    queuePending([d]);
+  }catch(e){console.warn('Detail OCR:',e.message);}
+  finally{detailPollBusy=false;}
+}
+setInterval(pollDetail,4000);
 async function saveMeta(d,confirmReviewed){
   const form=$('metaForm'),buttons=[...form.querySelectorAll('button')],fields={};
   for(const k of Object.keys(labels)){const value=$('meta_'+k).value;if(value!==(d[k]||''))fields[k]=value;}
@@ -321,7 +393,7 @@ $('loadDocument').onclick=loadDocument;
 function closeDetail(){if(detailDirty&&!confirm('Koreksi belum disimpan. Tutup?'))return;$('detail').close();}
 $('close').onclick=closeDetail;$('detail').addEventListener('cancel',e=>{e.preventDefault();closeDetail();});
 $('detail').addEventListener('click',e=>{if(e.target===$('detail'))closeDetail();});
-$('detail').addEventListener('close',()=>{detailId=null;detailDirty=false;detailGeneration++;clearDocument();});
+$('detail').addEventListener('close',()=>{detailId=null;detailDirty=false;detailSnapshot=null;detailGeneration++;clearDocument();});
 const hero=$('drop');
 if(matchMedia('(pointer:fine)').matches&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
   hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect();hero.style.setProperty('--px',((e.clientX-r.left)/r.width-.5)*12+'px');hero.style.setProperty('--py',((e.clientY-r.top)/r.height-.5)*8+'px');});
