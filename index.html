@@ -187,7 +187,7 @@ td{border-top:1px solid #f1e8de}
   </section>
   <div class="bottom-note">SORA · Ruang kerja internal Biro Perekonomian</div>
 </main>
-<div class="login-overlay" id="login" hidden><div class="login-card"><svg class="login-logo" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="20" fill="#f17b2c"/><path d="M0 76 100 19V47L0 100Z" fill="#d75165"/><path d="M0 4 39 0 0 35ZM100 70V100H40Z" fill="#f9bf60"/><path d="m74 0 26 0v22Z" fill="#6e4ca5"/><use href="#mailbot" x="8" y="13" width="84" height="74"/></svg><h2>SORA<span>.</span></h2><p>Masuk dengan kode akses pegawai.</p><form id="loginForm"><label for="accessCode">Kode akses</label><input id="accessCode" type="password" autocomplete="current-password" spellcheck="false" placeholder="SORA-..." required><button id="loginButton" type="submit">Masuk</button><p class="login-error" id="loginError" role="alert"></p></form></div></div><dialog id="detail"><div class="dialoghead"><h3>Detail surat</h3><button class="close" id="close" aria-label="Tutup">×</button></div><div class="detail-switch"><button type="button" id="dataTab" class="active">Informasi surat</button><button type="button" id="docTab">Dokumen asli</button></div><div class="detailgrid" id="detailgrid"><div class="paperwrap" id="paperwrap"><div class="document-actions"><button type="button" id="loadDocument" class="doc-button">Muat dokumen asli</button><a id="openDocument" hidden target="_blank" rel="noopener">Buka file</a><a id="downloadDocument" hidden>Unduh</a></div><div class="paper" id="paper"></div></div><div class="fields" id="fields"></div></div></dialog><div id="toast" role="status"></div>
+<div class="login-overlay" id="login" hidden><div class="login-card"><svg class="login-logo" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="20" fill="#f17b2c"/><path d="M0 76 100 19V47L0 100Z" fill="#d75165"/><path d="M0 4 39 0 0 35ZM100 70V100H40Z" fill="#f9bf60"/><path d="m74 0 26 0v22Z" fill="#6e4ca5"/><use href="#mailbot" x="8" y="13" width="84" height="74"/></svg><h2>SORA<span>.</span></h2><p id="loginMessage" role="status">Membuka SORA…</p><p class="login-error" id="loginError" role="alert"></p></div></div><dialog id="detail"><div class="dialoghead"><h3>Detail surat</h3><button class="close" id="close" aria-label="Tutup">×</button></div><div class="detail-switch"><button type="button" id="dataTab" class="active">Informasi surat</button><button type="button" id="docTab">Dokumen asli</button></div><div class="detailgrid" id="detailgrid"><div class="paperwrap" id="paperwrap"><div class="document-actions"><button type="button" id="loadDocument" class="doc-button">Muat dokumen asli</button><a id="openDocument" hidden target="_blank" rel="noopener">Buka file</a><a id="downloadDocument" hidden>Unduh</a></div><div class="paper" id="paper"></div></div><div class="fields" id="fields"></div></div></dialog><div id="toast" role="status"></div>
 <script>
 /* SETEL SATU BARIS INI SETELAH DEPLOY APPS SCRIPT */
 const API_URL="https://script.google.com/macros/s/AKfycbzUpiQJSfhXrqZq9iQ_GaQSBL1umYfr-IHcFf6IpbFQqHd3c2U-Da2TLxCxiCTlIFTaTg/exec";
@@ -204,7 +204,7 @@ function notice(msg){$('toast').textContent=msg;$('toast').classList.add('show')
 function clearSession(){session=null;try{localStorage.removeItem('sora_session_v1');}catch(_){}}
 function showLogin(error=''){
   clearSession();listEpoch++;rows=[];stats={};nextOffset=null;totalFiltered=0;loading=false;
-  if($('detail').open)$('detail').close();$('login').hidden=false;$('loginError').textContent=error;$('accessCode').value='';$('connectionState').textContent='Terkunci';
+  if($('detail').open)$('detail').close();$('login').hidden=false;$('loginError').textContent=error;$('loginMessage').textContent='Buka tautan akses pribadi dari pengelola SORA.';$('connectionState').textContent='Terkunci';
   $('profileName').textContent='Biro Perekonomian';$('records').innerHTML='';['total','month','review'].forEach(k=>$(k).textContent='—');
 }
 function connected(){ $('login').hidden=true;$('profileName').textContent=session.name;$('connectionState').textContent='Terhubung';}
@@ -219,12 +219,11 @@ async function api(action,data={}){
   if(!j.ok){if(j.code==='AUTH'&&action!=='login')showLogin(j.message);throw Error(j.message||'Terjadi gangguan server.');}
   return j.data;
 }
-$('loginForm').addEventListener('submit',async e=>{
-  e.preventDefault();const button=$('loginButton');button.disabled=true;button.textContent='Memeriksa…';$('loginError').textContent='';
-  try{session=await api('login',{code:$('accessCode').value.trim()});try{localStorage.setItem('sora_session_v1',JSON.stringify(session));}catch(_){}$('accessCode').value='';connected();await refreshList();}
-  catch(e){$('loginError').textContent=e.message;}
-  finally{button.disabled=false;button.textContent='Masuk';}
-});
+async function loginFromLink(code){
+  $('login').hidden=false;$('loginMessage').textContent='Membuka SORA…';$('loginError').textContent='';
+  try{session=await api('login',{code:code.trim()});try{localStorage.setItem('sora_session_v1',JSON.stringify(session));}catch(_){}connected();await refreshList();}
+  catch(e){showLogin(e.message);}
+}
 $('logout').onclick=async()=>{try{await api('logout');}catch(_){}showLogin();};
 function pokjaCell(d){return '<select class="pokja-edit '+(!d.pokja?'pending':'assigned')+'" aria-label="Disposisi Pokja untuk '+esc(d.subject||d.fileName)+'" data-id="'+esc(d.id)+'">'+POKJA.map(v=>'<option value="'+esc(v)+'"'+(d.pokja===v?' selected':'')+'>'+(v||'Belum dipilih')+'</option>').join('')+'</select>';}
 function render(){
@@ -347,9 +346,15 @@ if(matchMedia('(pointer:fine)').matches&&!matchMedia('(prefers-reduced-motion:re
 }
 $('todayText').textContent=new Intl.DateTimeFormat('id-ID',{timeZone:'Asia/Jakarta',weekday:'long',year:'numeric',month:'long',day:'numeric'}).format(new Date());
 (async()=>{
+  const code=new URLSearchParams(location.hash.slice(1)).get('akses');
+  if(code){
+    // The fragment never reaches GitHub. Clear it from the visible URL after reading.
+    history.replaceState(null,'',location.pathname+location.search);
+    clearSession();await loginFromLink(code);return;
+  }
   try{session=JSON.parse(localStorage.getItem('sora_session_v1')||'null');}catch(_){}
   if(session&&session.token&&session.expiresAt>Date.now()){connected();await refreshList();}
-  else showLogin(API_URL.includes('TEMPEL')?'Pengelola: pasang URL Web App pada baris API_URL di index.html.':'');
+  else showLogin();
 })();
 </script>
 </body>
