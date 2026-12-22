@@ -126,9 +126,6 @@ td{border-top:1px solid #f1e8de}
 .upload-progress{color:#fff0c9;font-size:11px;font-weight:700;display:block;margin-top:8px;min-height:0}.upload-progress:empty{display:none}
 .primary:disabled{opacity:.65;cursor:wait;transform:none}
 .chip.working{background:#f4e8d8;color:#9a702e}.chip.error{background:#ffe0dc;color:#a54d42}
-.login-overlay{position:fixed;inset:0;display:grid;place-items:center;background:radial-gradient(circle at 30% 20%,#ffe4bd,#fff4e5 50%,#fce2d0);z-index:999;overflow:auto;padding:20px}
-.login-card{width:min(390px,100%);border-radius:28px;background:#fffdf7;border:1px solid #f0dbbf;padding:30px;box-shadow:0 12px 50px #b66f3530}
-.login-logo{width:86px;height:86px;margin:0 auto 12px;filter:drop-shadow(0 5px 6px #d1793a40)}.login-card h2{margin:0;text-align:center;font-size:38px;font-weight:900;letter-spacing:-2px}.login-card h2 span{color:#f47729}.login-card>p{text-align:center;font-size:14px;color:#786b76;margin:5px 0 25px}.login-card label{display:block;font-size:12px;font-weight:750;color:#98613d;margin-bottom:6px}.login-card input{width:100%;padding:13px;border-radius:12px;border:1px solid #ecd5c0;background:#fff9ef;font-size:15px;color:#4a3644}.login-card form>button{margin-top:13px;width:100%;background:#df702e;color:white;border:none;padding:13px;border-radius:12px;font-weight:780;box-shadow:0 4px 0 #bb4d24}.login-card form>button:disabled{opacity:.7}.login-error{color:#a74831;font-size:12px;margin:13px 0 0;line-height:1.5}.login-error:empty{display:none}
 .document-actions{display:flex;align-items:center;gap:8px;justify-content:center;flex-wrap:wrap;width:100%;margin-bottom:12px}.doc-button,.document-actions a{display:inline-flex;align-items:center;padding:8px 10px;border:1px solid #e5c6a8;background:#fff9ee;color:#9f582e;text-decoration:none;border-radius:9px;font-size:12px;font-weight:700}.paperwrap{display:flex;flex-direction:column;align-items:center;justify-content:start;min-height:400px}.paperwrap:has(.local-pdf){min-height:550px}.paper{min-height:120px}
 .detail-switch{display:none}.fields{min-height:400px;max-height:72vh;overflow:auto}.fields .field-label{display:block;font-weight:700;font-size:12px;color:#8e705e;margin:13px 0 5px}.fields .field-label:first-of-type{margin-top:0}.fields input,.fields textarea{width:100%;border:1px solid #ebdccc;border-radius:9px;background:#fffdf9;color:#3b3442;padding:10px;font-size:13px;font-family:inherit}.fields textarea{resize:vertical;min-height:64px}.fields input:focus,.fields textarea:focus{border-color:#e7a066;outline:2px solid #ffe3c4}.fields .detail-state{padding:10px 12px;background:#fff0d6;color:#87552b;border-radius:10px;font-size:12px;line-height:1.45;margin-bottom:12px}.fields .edit-actions{display:flex;flex-wrap:wrap;gap:8px;padding:14px 0 5px;position:sticky;bottom:-23px;background:#fffaf1}.fields .edit-actions button{border:1px solid #d6b290;background:#fff7e7;color:#8c4f27;font-size:12px;font-weight:700;border-radius:9px;padding:9px 12px}.fields .edit-actions .save{background:#d96d30;color:#fff;border-color:#d96d30}.fields .edit-actions button:disabled{opacity:.5}.fields details{margin-top:13px;font-size:12px;color:#795d4b}.fields pre{white-space:pre-wrap;word-break:break-word;background:#fffdf9;border:1px solid #eedcca;padding:10px;max-height:220px;overflow:auto;font-size:11px;line-height:1.45}.paper .hint{font:13px/1.5 "Segoe UI",Arial,sans-serif;color:#7d706a}.fields .meta-caption{font-size:11px;color:#8b7b74;line-height:1.5}.detailgrid .paper{max-width:none;width:100%}.detailgrid .paper:has(.local-pdf),.detailgrid .paper:has(.local-image){min-height:0;padding:0}.local-pdf{height:min(65vh,620px)}
 .record .pokja-edit:disabled{opacity:.65}.foot{gap:8px}.foot #count{flex:1}.foot #more{background:#fff0d9;padding:7px 9px;border-radius:8px}
@@ -156,7 +153,7 @@ td{border-top:1px solid #f1e8de}
 </defs></svg>
 <header>
   <div class="brand"><svg class="logo" viewBox="0 0 100 100" aria-label="Icon SORA"><rect width="100" height="100" rx="20" fill="#f17b2c"/><path d="M0 76 100 19V47L0 100Z" fill="#d75165"/><path d="M0 4 39 0 0 35ZM100 70V100H40Z" fill="#f9bf60"/><path d="m74 0 26 0v22Z" fill="#6e4ca5"/><use href="#mailbot" x="8" y="13" width="84" height="74"/></svg><div><h1>SORA<span style="color:#ea7541;font-size:27px">.</span></h1><span>Agenda Surat Masuk</span></div></div>
-  <div class="headright"><span class="preview" id="connectionState">Memuat</span><button type="button" class="logout" id="logout">Keluar</button><div class="profile"><div class="avatar">BP</div><div><strong id="profileName">Biro Perekonomian</strong><small>Ruang kerja internal</small></div></div></div>
+  <div class="headright"><span class="preview" id="connectionState">Memuat</span><div class="profile"><div class="avatar">BP</div><div><strong id="profileName">Biro Perekonomian</strong></div></div></div>
 </header>
 <main>
   <div class="topline"><div><h2>Surat Masuk</h2><p>Unggah, baca otomatis, dan arsipkan surat.</p></div><div class="today"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg><span id="todayText"></span></div></div>
@@ -187,13 +184,13 @@ td{border-top:1px solid #f1e8de}
   </section>
   <div class="bottom-note">SORA · Ruang kerja internal Biro Perekonomian</div>
 </main>
-<div class="login-overlay" id="login" hidden><div class="login-card"><svg class="login-logo" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="20" fill="#f17b2c"/><path d="M0 76 100 19V47L0 100Z" fill="#d75165"/><path d="M0 4 39 0 0 35ZM100 70V100H40Z" fill="#f9bf60"/><path d="m74 0 26 0v22Z" fill="#6e4ca5"/><use href="#mailbot" x="8" y="13" width="84" height="74"/></svg><h2>SORA<span>.</span></h2><p id="loginMessage" role="status">Membuka SORA…</p><p class="login-error" id="loginError" role="alert"></p></div></div><dialog id="detail"><div class="dialoghead"><h3>Detail surat</h3><button class="close" id="close" aria-label="Tutup">×</button></div><div class="detail-switch"><button type="button" id="dataTab" class="active">Informasi surat</button><button type="button" id="docTab">Dokumen asli</button></div><div class="detailgrid" id="detailgrid"><div class="paperwrap" id="paperwrap"><div class="document-actions"><button type="button" id="loadDocument" class="doc-button">Muat dokumen asli</button><a id="openDocument" hidden target="_blank" rel="noopener">Buka file</a><a id="downloadDocument" hidden>Unduh</a></div><div class="paper" id="paper"></div></div><div class="fields" id="fields"></div></div></dialog><div id="toast" role="status"></div>
+<dialog id="detail"><div class="dialoghead"><h3>Detail surat</h3><button class="close" id="close" aria-label="Tutup">×</button></div><div class="detail-switch"><button type="button" id="dataTab" class="active">Informasi surat</button><button type="button" id="docTab">Dokumen asli</button></div><div class="detailgrid" id="detailgrid"><div class="paperwrap" id="paperwrap"><div class="document-actions"><button type="button" id="loadDocument" class="doc-button">Muat dokumen asli</button><a id="openDocument" hidden target="_blank" rel="noopener">Buka file</a><a id="downloadDocument" hidden>Unduh</a></div><div class="paper" id="paper"></div></div><div class="fields" id="fields"></div></div></dialog><div id="toast" role="status"></div>
 <script>
 /* SETEL SATU BARIS INI SETELAH DEPLOY APPS SCRIPT */
 const API_URL="https://script.google.com/macros/s/AKfycbzUpiQJSfhXrqZq9iQ_GaQSBL1umYfr-IHcFf6IpbFQqHd3c2U-Da2TLxCxiCTlIFTaTg/exec";
 const POKJA=['','Pertanian','Hanpan','Lutkan'];
 const MAX_BYTES=8*1024*1024;
-let session=null,rows=[],stats={},nextOffset=null,totalFiltered=0,listEpoch=0,loading=false,uploading=false,searchTimer,detailId=null,detailUrl=null,detailGeneration=0,detailDirty=false;
+let rows=[],stats={},nextOffset=null,totalFiltered=0,listEpoch=0,loading=false,uploading=false,searchTimer,detailId=null,detailUrl=null,detailGeneration=0,detailDirty=false;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const icon='<svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h8l5 5v15H6zM14 2v5h5M9 12h7m-7 4h7"/></svg>';
@@ -201,30 +198,17 @@ const eye='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="c
 const statusMap={QUEUED:['Dalam antrean','working'],PROCESSING:['Membaca OCR','working'],OCR_READ:['Terbaca OCR','done'],REVIEW:['Periksa','check'],ERROR:['OCR gagal','error'],VERIFIED:['Diperiksa','done']};
 const fDate=s=>{if(!s)return '—';if(/^\d{4}-\d\d-\d\d/.test(s)){const [y,m,d]=s.slice(0,10).split('-');return d+' '+['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'][+m-1]+' '+y}return s;};
 function notice(msg){$('toast').textContent=msg;$('toast').classList.add('show');clearTimeout(notice.timer);notice.timer=setTimeout(()=>$('toast').classList.remove('show'),4500)}
-function clearSession(){session=null;try{localStorage.removeItem('sora_session_v1');}catch(_){}}
-function showLogin(error=''){
-  clearSession();listEpoch++;rows=[];stats={};nextOffset=null;totalFiltered=0;loading=false;
-  if($('detail').open)$('detail').close();$('login').hidden=false;$('loginError').textContent=error;$('loginMessage').textContent='Buka tautan akses pribadi dari pengelola SORA.';$('connectionState').textContent='Terkunci';
-  $('profileName').textContent='Biro Perekonomian';$('records').innerHTML='';['total','month','review'].forEach(k=>$(k).textContent='—');
-}
-function connected(){ $('login').hidden=true;$('profileName').textContent=session.name;$('connectionState').textContent='Terhubung';}
 async function api(action,data={}){
   if(!/^https:\/\/script\.google\.com\/macros\/s\/[^/]+\/exec$/.test(API_URL))throw Error('URL Web App belum dipasang di index.html.');
   const signal=AbortSignal.timeout?AbortSignal.timeout(action==='upload'||action==='file'?105000:35000):undefined;
   let res;
-  try{res=await fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action,token:session?.token,...data}),signal,redirect:'follow'});}
+  try{res=await fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action,...data}),signal,redirect:'follow'});}
   catch(e){throw Error('Koneksi ke backend gagal. Pastikan URL /exec benar dan deployment dapat diakses.');}
   if(!res.ok)throw Error('Server tidak dapat dihubungi (HTTP '+res.status+').');
   let j;try{j=await res.json();}catch(_){throw Error('Respons backend tidak valid. Periksa pengaturan deployment Web App.');}
-  if(!j.ok){if(j.code==='AUTH'&&action!=='login')showLogin(j.message);throw Error(j.message||'Terjadi gangguan server.');}
+  if(!j.ok){if(j.code==='AUTH')throw Error('Backend masih versi lama. Simpan Code.gs terbaru dan deploy versi baru.');throw Error(j.message||'Terjadi gangguan server.');}
   return j.data;
 }
-async function loginFromLink(code){
-  $('login').hidden=false;$('loginMessage').textContent='Membuka SORA…';$('loginError').textContent='';
-  try{session=await api('login',{code:code.trim()});try{localStorage.setItem('sora_session_v1',JSON.stringify(session));}catch(_){}connected();await refreshList();}
-  catch(e){showLogin(e.message);}
-}
-$('logout').onclick=async()=>{try{await api('logout');}catch(_){}showLogin();};
 function pokjaCell(d){return '<select class="pokja-edit '+(!d.pokja?'pending':'assigned')+'" aria-label="Disposisi Pokja untuk '+esc(d.subject||d.fileName)+'" data-id="'+esc(d.id)+'">'+POKJA.map(v=>'<option value="'+esc(v)+'"'+(d.pokja===v?' selected':'')+'>'+(v||'Belum dipilih')+'</option>').join('')+'</select>';}
 function render(){
   $('records').innerHTML=rows.length?rows.map(d=>{let [label,cl]=statusMap[d.status]||['Periksa','check'];return '<tr class="record" data-id="'+esc(d.id)+'" tabindex="0" aria-label="Buka '+esc(d.subject||d.fileName)+'"><td><div class="letter"><span class="fileicon">'+icon+'</span><div style="min-width:0"><b>'+esc(d.subject||d.fileName)+'</b><small>'+esc(d.origin||'Asal surat belum terbaca')+'</small></div></div></td><td>'+esc(fDate(d.dispoDate))+'</td><td>'+pokjaCell(d)+'</td><td><span class="chip '+cl+'"><i class="dot"></i>'+label+'</span></td><td><button class="view" aria-label="Lihat detail">'+eye+'</button></td></tr>';}).join(''):'<tr><td colspan="5" class="empty">'+(loading?'Memuat surat…':'Tidak ada surat yang cocok.')+'</td></tr>';
@@ -233,7 +217,6 @@ function render(){
   $('more').hidden=nextOffset===null;$('more').disabled=loading;
 }
 async function refreshList({preserve=false,quiet=false}={}){
-  if(!session)return;
   const epoch=++listEpoch;
   const oldScroll=$('archiveScroll').scrollTop;
   const limit=preserve?Math.min(100,Math.max(30,rows.length)):30;
@@ -248,7 +231,7 @@ async function refreshList({preserve=false,quiet=false}={}){
   finally{if(epoch===listEpoch){loading=false;render();if(preserve)$('archiveScroll').scrollTop=oldScroll;}}
 }
 async function more(){
-  if(!session||loading||nextOffset===null)return;
+  if(loading||nextOffset===null)return;
   const epoch=listEpoch,offset=nextOffset;loading=true;$('more').disabled=true;$('more').textContent='Memuat…';
   try{const d=await api('list',{q:$('search').value,filter:$('filter').value,offset,limit:30});if(epoch!==listEpoch)return;const ids=new Set(rows.map(r=>r.id));rows.push(...d.rows.filter(r=>!ids.has(r.id)));nextOffset=d.nextOffset;stats=d.stats;totalFiltered=d.totalFiltered;}
   catch(e){if(epoch===listEpoch)notice(e.message);}
@@ -261,7 +244,7 @@ $('filter').addEventListener('change',()=>refreshList());
 $('reset').onclick=()=>{$('search').value='';$('filter').value='';refreshList();};
 $('refresh').onclick=()=>refreshList({preserve:rows.length<=100});
 $('reviewFilter').onclick=()=>{$('filter').value='REVIEW';$('search').value='';refreshList();$('archiveScroll').scrollIntoView({behavior:'smooth',block:'nearest'});};
-setInterval(()=>{if(session&&!loading&&!uploading&&!pendingEdits&&!detailId&&rows.length<=100&&!document.activeElement?.matches('select,input,textarea'))refreshList({preserve:true,quiet:true});},30000);
+setInterval(()=>{if(!loading&&!uploading&&!pendingEdits&&!detailId&&rows.length<=100&&!document.activeElement?.matches('select,input,textarea'))refreshList({preserve:true,quiet:true});},30000);
 $('records').addEventListener('click',e=>{if(e.target.closest('select'))return;const tr=e.target.closest('tr[data-id]');if(tr)openDetail(tr.dataset.id);});
 $('records').addEventListener('keydown',e=>{if(e.target.matches('tr[data-id]')&&['Enter',' '].includes(e.key)){e.preventDefault();openDetail(e.target.dataset.id);}});
 let pendingEdits=0;
@@ -271,11 +254,11 @@ $('records').addEventListener('change',async e=>{
   select.disabled=true;pendingEdits++;listEpoch++;loading=false;
   try{const updated=await api('updatePokja',{id,pokja:value});const i=rows.findIndex(x=>x.id===id);if(i>=0)rows[i]={...rows[i],...updated};select.classList.toggle('pending',!value);select.classList.toggle('assigned',!!value);notice('Disposisi '+(value?'ke '+value:'dikosongkan')+' tersimpan.');}
   catch(e){select.value=previous;notice(e.message);}
-  finally{pendingEdits--;select.disabled=false;if(session&&pendingEdits===0){$('more').textContent='Muat berikutnya';render();}}
+  finally{pendingEdits--;select.disabled=false;if(pendingEdits===0){$('more').textContent='Muat berikutnya';render();}}
 });
 function asBase64(file){return new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(String(reader.result).split(',')[1]);reader.onerror=()=>reject(Error('File tidak bisa dibaca.'));reader.readAsDataURL(file);});}
 async function addFiles(files){
-  if(!session||uploading)return;
+  if(uploading)return;
   const all=[...files],valid=all.filter(f=>/\.(pdf|png|jpe?g)$/i.test(f.name)&&f.size>0&&f.size<=MAX_BYTES);
   if(!valid.length){notice('Pilih PDF, JPG, atau PNG maksimal 8 MB.');return;}
   uploading=true;$('pick').disabled=true;let passed=0,duplicate=0,failed=all.length-valid.length;
@@ -283,9 +266,9 @@ async function addFiles(files){
     for(let i=0;i<valid.length;i++){
       const f=valid[i];$('uploadProgress').textContent='Mengunggah '+(i+1)+'/'+valid.length+'…';
       try{const base64=await asBase64(f),r=await api('upload',{name:f.name,base64});r.duplicate?duplicate++:passed++;}
-      catch(e){failed++;notice(f.name+': '+e.message);if(!session)break;}
+      catch(e){failed++;notice(f.name+': '+e.message);}
     }
-    $('search').value='';$('filter').value='';if(session)await refreshList();
+    $('search').value='';$('filter').value='';await refreshList();
     notice(passed+' tersimpan, '+duplicate+' duplikat, '+failed+' gagal. OCR berjalan otomatis dalam antrean.');
   }finally{uploading=false;$('pick').disabled=false;$('uploadProgress').textContent='';$('files').value='';}
 }
@@ -298,7 +281,7 @@ function clearDocument(){if(detailUrl){URL.revokeObjectURL(detailUrl);detailUrl=
 function toggleDetail(which){$('detailgrid').classList.toggle('show-doc',which==='doc');$('dataTab').classList.toggle('active',which==='data');$('docTab').classList.toggle('active',which==='doc');if(which==='doc'&&!detailUrl)loadDocument();}
 $('dataTab').onclick=()=>toggleDetail('data');$('docTab').onclick=()=>toggleDetail('doc');
 async function openDetail(id){
-  if(!session)return;detailId=id;detailDirty=false;const gen=++detailGeneration;clearDocument();
+  detailId=id;detailDirty=false;const gen=++detailGeneration;clearDocument();
   $('detailgrid').classList.remove('show-doc');$('dataTab').classList.add('active');$('docTab').classList.remove('active');
   $('fields').innerHTML='<p>Memuat data surat…</p>';if(!$('detail').open)$('detail').showModal();
   try{
@@ -345,17 +328,11 @@ if(matchMedia('(pointer:fine)').matches&&!matchMedia('(prefers-reduced-motion:re
   hero.addEventListener('pointerleave',()=>{hero.style.setProperty('--px','0px');hero.style.setProperty('--py','0px');});
 }
 $('todayText').textContent=new Intl.DateTimeFormat('id-ID',{timeZone:'Asia/Jakarta',weekday:'long',year:'numeric',month:'long',day:'numeric'}).format(new Date());
-(async()=>{
-  const code=new URLSearchParams(location.hash.slice(1)).get('akses');
-  if(code){
-    // The fragment never reaches GitHub. Clear it from the visible URL after reading.
-    history.replaceState(null,'',location.pathname+location.search);
-    clearSession();await loginFromLink(code);return;
-  }
-  try{session=JSON.parse(localStorage.getItem('sora_session_v1')||'null');}catch(_){}
-  if(session&&session.token&&session.expiresAt>Date.now()){connected();await refreshList();}
-  else showLogin();
-})();
+// No login or access token in public mode. Remove old session and any old access fragment.
+try{localStorage.removeItem('sora_session_v1');}catch(_){}
+if(location.hash.startsWith('#akses='))history.replaceState(null,'',location.pathname+location.search);
+refreshList();
+
 </script>
 </body>
 </html>
